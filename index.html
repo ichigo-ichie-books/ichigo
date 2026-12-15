@@ -70,7 +70,9 @@
   .next{display:inline-block;font-family:var(--gothic);font-size:12px;font-weight:700;vertical-align:middle;
         margin:0 6px 0 0;padding:2px 10px;border-radius:999px;background:var(--paper);color:var(--ink);position:relative;top:-.12em}
   .genre.drawn .art{opacity:.55}
-  .genre.drawn .how{white-space:normal;line-height:1.6}   /* 字幅の広い書体でもはみ出さない */
+  .genre.drawn{height:auto;min-height:146px}
+  .genre.drawn .how{white-space:normal;line-height:1.6}
+  .genre.drawn .how .w{display:inline-block;white-space:nowrap}   /* 札の横に入らない幅では文ごと次の行へ（1文字だけ落ちない） */
 
   /* 前の1冊に聞く */
   .ask{background:var(--paper);border-radius:12px;padding:14px 14px 14px 16px;margin:0 0 14px;
@@ -133,7 +135,7 @@
   <a class="band genre drawn" id="genreB" href="work.html" aria-label="今日はもう引けません。次は明日。今日の1冊を見る" hidden>
     <img class="art" src="img/genre.png" alt="">
     <p class="ttl">ジャンルで引く</p>
-    <div class="how"><span class="next">次は明日</span>今日の1冊は決まりました</div>
+    <div class="how"><span class="next">次は明日</span><span class="w">今日の1冊は決定</span></div>
     <div class="list"><span>恋愛</span><span class="sep">ファンタジー</span><br><span>ミステリー</span><span class="sep">ほか</span></div>
   </a>
 
