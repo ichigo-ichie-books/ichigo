@@ -1,0 +1,96 @@
+/* 一期一会 — 共通の見た目。外部のフォント・部品なし。押せる所は高さ44px以上。入力欄の字は16px */
+:root{
+  --bg:#ECE4D4;
+  --ink:#33302C; --sub:#5E564E; --paper:#F8F5EF; --accent:#C79C86;
+  --cocoa:#6F5E52;   /* 濃い帯・主ボタン（白い字と 5.6：1） */
+  --kinari:#DCD3C4;  /* ジャンル側の帯 */
+  --haiao:#AAB1B1;   /* 書く人側の帯 */
+  --line:#8C8073;    /* 入力欄・選択肢の縁（紙の地と 3.6：1） */
+  --shu:#8E5A48;     /* 判子（紙の地と 5.5：1） */
+  --mincho:"Hiragino Mincho ProN","Noto Serif CJK JP","Noto Serif JP","Yu Mincho",serif;
+  --gothic:"Hiragino Sans","Noto Sans CJK JP","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  --mono:"SFMono-Regular","Menlo","Consolas","Roboto Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic)}
+.page{width:100%;max-width:390px;margin:0 auto;min-height:844px;position:relative;padding:0 16px 24px}  /* 幅は端末に合わせる（390pxまで） */
+.page.has-dock{padding-bottom:170px}
+p{margin:0}
+[hidden]{display:none!important}
+
+/* 上の帯（もどる＋名前） */
+.bar{height:64px;padding-top:12px;display:flex;align-items:center;justify-content:space-between}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 8px 0 0;
+      font-size:15px;color:var(--sub);text-decoration:none}
+.back::before{content:"‹";font-size:24px;font-weight:700;line-height:1;margin-top:-2px}
+.brand{font-family:var(--mincho);font-weight:600;font-size:17px;letter-spacing:.18em;color:var(--ink)}
+
+/* 見出しの帯（トップの帯と同じ作り：平らな1色に絵を直置き） */
+.band{position:relative;border-radius:12px;overflow:hidden;
+      box-shadow:0 1px 0 rgba(62,65,72,.10),0 4px 12px rgba(62,65,72,.10)}
+.art{position:absolute;display:block;height:auto;pointer-events:none;user-select:none}
+.band .ttl{position:relative;z-index:1;font-family:var(--mincho);font-weight:600;margin:0;line-height:1.25}
+.band .how{position:relative;z-index:1;font-size:13px;margin-top:6px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--ink);
+     border-radius:999px;padding:1px 9px;background:rgba(246,242,234,.55);position:relative;z-index:1}
+
+.lead{font-size:14px;line-height:1.75;color:var(--sub);margin:14px 2px 0}
+.lead b{color:var(--ink)}
+.label{font-size:14px;font-weight:700;color:var(--ink);margin:18px 2px 8px}
+.hint{font-size:13px;color:var(--sub);line-height:1.6;margin-top:6px}
+
+/* 紙のカード */
+.card{position:relative;background:var(--paper);border-radius:14px;
+      box-shadow:0 1px 0 rgba(62,65,72,.10),0 4px 12px rgba(62,65,72,.10)}
+
+/* ボタン */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:12px;
+     font-family:var(--gothic);font-size:17px;font-weight:700;text-decoration:none;cursor:pointer;
+     -webkit-tap-highlight-color:transparent;transition:filter .12s,transform .12s}
+.btn:active{filter:brightness(.94);transform:translateY(1px)}
+.btn:focus-visible,.back:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+.btn.main{height:56px;background:var(--cocoa);color:var(--paper);box-shadow:0 2px 6px rgba(62,65,72,.18)}
+.btn.sub{height:52px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--cocoa)}
+.btn[disabled],.btn.done{cursor:default;filter:none;transform:none}
+.btn.main[disabled]{background:#B4A99C;color:var(--paper);box-shadow:none}
+.btn.sub.done{background:var(--kinari);color:var(--ink);box-shadow:none}
+
+/* 画面の下に固定するボタン置き場（親指の届く所） */
+.dock{position:fixed;left:0;right:0;bottom:0;padding:22px 16px calc(16px + env(safe-area-inset-bottom));
+      background:linear-gradient(rgba(236,228,212,0),var(--bg) 22px)}
+.dock .in{width:100%;max-width:358px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.dock .cap{font-size:13px;color:var(--sub);text-align:center}
+
+/* 小さい文字リンク */
+.textlink{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-size:13px;color:var(--sub);text-decoration:underline}
+
+/* 入力 */
+.field{margin-top:16px}
+.field label,.field .lab{display:block;font-size:14px;font-weight:700;margin:0 2px 6px}
+.field .opt{font-weight:400;color:var(--sub);font-size:13px;margin-left:4px}
+.input{width:100%;min-height:48px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;
+       background:var(--paper);color:var(--ink);font-family:var(--gothic);font-size:16px;line-height:1.5}
+textarea.input{height:132px;resize:none;display:block}
+select.input{appearance:none;-webkit-appearance:none;padding-right:40px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat}
+.count{display:flex;justify-content:flex-end;font-size:13px;color:var(--sub);margin-top:4px}
+.count.over{color:#85513F;font-weight:700}  /* 地の上で 5.12：1（--shu は 4.48 で基準割れ） */
+
+/* 確認のチェック（行全体が押せる） */
+.check{display:flex;align-items:flex-start;gap:12px;min-height:52px;padding:12px 12px;margin-top:10px;
+       background:var(--paper);border-radius:10px;border:1.5px solid var(--line);font-size:14px;line-height:1.55;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--line);
+             border-radius:6px;background:var(--paper);display:grid;place-items:center}
+.check input:checked{background:var(--cocoa);border-color:var(--cocoa)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--paper);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.check input:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+
+/* 知らせの箱（読み込めない・送れない・出会い終えた など） */
+.msg{margin-top:16px;padding:14px 16px;background:var(--paper);border-radius:10px;border-left:5px solid var(--shu);font-size:14px;line-height:1.7}
+.msg b{display:block;font-size:16px;color:var(--ink)}
+.err{font-size:13px;font-weight:700;color:#85513F;margin:6px 2px 0}  /* 地の上で 5.12：1 */
+
+/* 予備の表示（ふだんは出さない） */
+.diag{position:fixed;left:8px;top:8px;z-index:50;max-width:300px;padding:6px 9px;border-radius:8px;
+      background:rgba(51,48,44,.88);color:#F8F5EF;font:12px/1.5 var(--gothic);white-space:pre-line;pointer-events:none}

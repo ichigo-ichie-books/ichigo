@@ -1,0 +1,12 @@
+/* 出会った一冊の動き。html に .first が付いたときだけ動く。付かなければ最初から全部見える */
+.stamp{transform:rotate(var(--rot,0deg))}
+html.first .stamp{animation:ichigoStamp .3s cubic-bezier(.2,1.5,.4,1) both}
+html.first .rise{animation:ichigoRise .35s ease-out both;animation-delay:calc(var(--i,1) * .15s)}
+@keyframes ichigoStamp{
+  0%{opacity:0;transform:scale(1.9) rotate(var(--rot,0deg))}
+  60%{opacity:1;transform:scale(.92) rotate(var(--rot,0deg))}
+  100%{opacity:1;transform:scale(1) rotate(var(--rot,0deg))}
+}
+@keyframes ichigoRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 「動きを減らす」設定のときは止める */
+@media (prefers-reduced-motion: reduce){html.first .stamp,html.first .rise{animation:none}}

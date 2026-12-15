@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出会った一冊｜一期一会</title>
+<meta name="description" content="フォロワー数や人気に関係なく、ウェブ小説と偶然出会うページ。1日1冊、ランダムで作品と出会えます。作者は自分の作品を登録できます。">
+<meta name="theme-color" content="#ECE4D4">
+<meta property="og:site_name" content="一期一会">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="一期一会 — 今日だけの、一冊との出会い">
+<meta property="og:description" content="フォロワー数や人気に関係なく、ウェブ小説と偶然出会うページ。1日1冊、ランダムで作品と出会えます。作者は自分の作品を登録できます。">
+<meta property="og:url" content="https://ichigo-ichie-books.github.io/ichigo/work.html">
+<meta property="og:image" content="https://ichigo-ichie-books.github.io/ichigo/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一期一会 — 今日だけの、一冊との出会い">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<style>
+  .head{height:112px;background:var(--cocoa);color:var(--paper);border-radius:14px 14px 0 0;box-shadow:none}
+  .head .art{left:6px;top:-2px;width:108px}
+  .head .txt{position:absolute;left:122px;top:24px;font-family:var(--mincho);text-shadow:0 1px 1px rgba(0,0,0,.22);margin:0}
+  .head .s{display:block;font-size:14px;letter-spacing:.06em}
+  .head .b{display:block;font-size:28px;font-weight:600;letter-spacing:.06em;margin-top:4px}
+
+  .stamp{position:absolute;right:16px;top:70px;z-index:3;--rot:-9deg;width:76px;height:76px;border-radius:50%;
+         background:var(--paper);color:var(--shu);border:2.5px solid var(--shu);
+         box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px var(--shu);
+         display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-family:var(--mincho)}
+  .stamp b{font-size:19px;letter-spacing:.02em}
+  .stamp span{font-size:12px;font-weight:700;margin-top:3px;letter-spacing:0}
+
+  .body{padding:20px 20px 22px}
+  .genre{display:inline-block;font-size:13px;font-weight:700;background:var(--kinari);border-radius:999px;padding:3px 12px}
+  .title{font-family:var(--mincho);font-weight:600;font-size:25px;line-height:1.4;margin-top:12px;letter-spacing:.02em;overflow-wrap:anywhere}
+  .author{font-size:14px;color:var(--sub);margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;min-height:22px}
+  .author .sns{display:inline-flex;align-items:center;min-height:44px;margin:-11px 0;padding:0 4px;
+               font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:2px}
+  .syn{font-size:15px;line-height:1.85;margin-top:14px;padding-top:14px;border-top:1px solid rgba(199,156,134,.7);white-space:pre-line;overflow-wrap:anywhere}
+
+  .under{display:flex;justify-content:flex-end;margin-top:4px}
+  .note{font-size:13px;line-height:1.7;color:var(--sub);text-align:center;margin-top:2px}
+  .note b{color:var(--ink)}
+  .sub .heart{font-size:15px;color:var(--shu)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wait{margin-top:40px;text-align:center;font-size:14px;color:var(--sub)}
+
+  /* 報告の画面 */
+  .rp-ttl{font-family:var(--mincho);font-weight:600;font-size:22px;margin:8px 2px 0}
+  .rp .check{align-items:center}
+  .rp .check input{border-radius:50%}
+  .rp .check input:checked::after{width:10px;height:10px;border:0;border-radius:50%;background:var(--paper);transform:none}
+  .rp fieldset{border:0;margin:6px 0 0;padding:0}
+  .rp legend{font-size:14px;font-weight:700;margin:16px 2px 0;padding:0}
+</style>
+</head>
+<body>
+<div class="page has-dock" id="page">
+  <div class="bar"><a class="back" href="index.html">トップ</a><span class="brand">一期一会</span></div>
+
+  <p class="wait" id="wait">今日の1冊を探しています…</p>
+  <div class="msg" id="msg" hidden><b id="msgb"></b><span id="msgt"></span></div>
+
+  <div class="card" id="card" hidden>
+    <div class="band head">
+      <img class="art" src="img/today.png" alt="">
+      <p class="txt"><span class="s" id="hs"></span><span class="b">今日の1冊</span></p>
+    </div>
+    <div class="stamp" aria-hidden="true"><b id="st"></b><span>今日の1冊</span></div>
+    <div class="body">
+      <span class="genre rise" style="--i:1" id="wg"></span>
+      <p class="title rise" style="--i:2" id="wt"></p>
+      <p class="author rise" style="--i:3" id="wa"><span class="nm" id="wn"></span><a class="sns" id="sns" target="_blank" rel="noopener nofollow ugc">作者のSNS <span aria-hidden="true">↗</span><span class="vh">（別のタブで開きます）</span></a></p>
+      <p class="syn rise" style="--i:4" id="ws"></p>
+    </div>
+  </div>
+
+  <div class="under" id="under" hidden><a class="textlink" href="#report" id="report">この作品を報告</a></div>
+  <p class="note" id="note" hidden><b>今日の1冊は、これで決まりです。</b><br>次の一冊は、明日。</p>
+</div>
+
+<div class="page has-dock rp" id="rp" hidden>
+  <div class="bar"><a class="back" href="#" id="rpback">もどる</a><span class="brand">一期一会</span></div>
+  <div id="rpform">
+    <p class="rp-ttl">この作品を報告</p>
+    <p class="lead">報告は<b>理由を選ぶだけ</b>です。名前や文章は送りません。<br>報告が重なった作品は、自動で載らなくなります。</p>
+    <p class="lead" id="rpwhat"></p>
+    <fieldset>
+      <legend>理由（ひとつ）</legend>
+      <label class="check"><input type="radio" name="why" value="link"><span>リンク先が開けない</span></label>
+      <label class="check"><input type="radio" name="why" value="adult"><span>大人向けの内容（性的・暴力的な表現が中心）</span></label>
+      <label class="check"><input type="radio" name="why" value="notmine"><span>ほかの人の作品のよう</span></label>
+      <label class="check"><input type="radio" name="why" value="personal"><span>名前や連絡先が書いてある</span></label>
+      <label class="check"><input type="radio" name="why" value="spam"><span>いたずら・宣伝</span></label>
+      <label class="check"><input type="radio" name="why" value="other"><span>その他</span></label>
+    </fieldset>
+    <div class="msg" id="rperr" role="alert" hidden><b id="rperrb">まだ送れません。</b><span id="rperrt"></span></div>
+  </div>
+  <div class="msg" id="rpdone" role="status" hidden><b>受け付けました。</b>知らせてくださって、ありがとうございます。</div>
+  <div class="dock"><div class="in">
+    <button class="btn main" id="rpsend" type="button">報告を送る</button>
+    <button class="btn sub" id="rpclose" type="button">今日の1冊にもどる</button>
+  </div></div>
+</div>
+
+<div class="dock" id="dock" hidden><div class="in">
+  <a class="btn main" id="read" target="_blank" rel="noopener">作品を読みに行く <span aria-hidden="true">↗</span></a>
+  <button class="btn sub" id="glad" type="button" hidden><span class="heart" aria-hidden="true">♡</span>出会えてよかった</button>
+  <p class="cap" id="gladcap">読み終えたら、この画面に戻ってきてください。<br>「出会えてよかった」が押せるようになります。</p>
+</div></div>
+
+<script>
+(function () {
+  var I = window.Ichigo, S = I.store, $ = I.$;
+
+  function message(b, t, link) {
+    $('wait').hidden = true; $('msg').hidden = false; I.text('msgb', b); I.text('msgt', t);
+    if (link) { var a = document.createElement('a'); a.className = 'textlink'; a.href = link.href; a.textContent = link.text; a.style.paddingLeft = '0'; $('msg').appendChild(document.createElement('br')); $('msg').appendChild(a); }
+  }
+
+  function render(w) {
+    var m = I.md();
+    I.text('hs', m.m + '月' + m.d + '日、あなたが出会った');
+    I.text('st', m.m + '/' + m.d);
+    I.text('wg', w.genre); I.text('wt', w.title); I.text('ws', w.synopsis);
+    var a = $('wa');
+    if (w.penname) I.text('wn', '著：' + w.penname); else a.removeChild($('wn'));
+    if (I.url(w.sns)) $('sns').setAttribute('href', w.sns); else a.removeChild($('sns'));
+    if (!a.children.length) { a.parentNode.removeChild(a); $('ws').style.setProperty('--i', 3); }
+    $('read').setAttribute('href', w.url);
+    $('wait').hidden = true; $('card').hidden = false; $('under').hidden = false; $('note').hidden = false; $('dock').hidden = false;
+    document.title = w.title + '｜一期一会';
+    if (window.Ichigo_motionSeen) window.Ichigo_motionSeen();
+    gladSetup(w.id);
+    reportSetup(w);
+  }
+
+  /* 「出会えてよかった」：読みに行った人だけ・押したら覚える・数は出さない */
+  function gladSetup(id) {
+    var b = $('glad'), cap = $('gladcap'), went = !!S.get('ichigo_read_' + id);
+    function done() {
+      b.hidden = false; b.classList.add('done'); b.disabled = true;
+      b.innerHTML = '<span class="heart" aria-hidden="true">♥</span>出会えてよかった';
+      cap.textContent = '作者さんに届きました。';
+    }
+    function show() {
+      if (!b.hidden) return;
+      b.hidden = false; cap.textContent = 'おかえりなさい。押せるのは1回だけ。数は作者さんにだけ届きます。';
+    }
+    if (S.get('ichigo_glad_' + id)) { done(); return; }
+    $('read').addEventListener('click', function () { S.set('ichigo_read_' + id, I.day()); went = true; });
+    document.addEventListener('visibilitychange', function () { if (went && document.visibilityState === 'visible') show(); });
+    window.addEventListener('focus', function () { if (went) show(); });
+    window.addEventListener('pageshow', function () { if (went) show(); });
+    if (went) show();
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      b.disabled = true; cap.textContent = '送っています…';
+      I.api('glad', { id: id }).then(function (o) {
+        if (!o || !o.ok) throw new Error((o && o.code) || 'NG');
+        S.set('ichigo_glad_' + id, I.day()); done();
+      }).catch(function (e) {
+        I.diag('出会えてよかった：' + (e && e.message));
+        b.disabled = false;
+        cap.textContent = (e && e.message === 'NO_API') ? '届きませんでした。時間をおいて、もう一度お試しください。'
+                        : '届きませんでした。時間をおいて、もう一度押してください。';
+      });
+    });
+  }
+
+  /* この作品を報告：理由を選ぶ→送る→受け付けました。同じ端末から同じ作品へは1回だけ */
+  var current = null;
+  function reportSetup(w) {
+    current = w;
+    if (S.get('ichigo_report_' + w.id)) { $('report').textContent = '報告済みです'; $('report').removeAttribute('href'); $('report').setAttribute('aria-disabled', 'true'); }
+  }
+  function openReport() {
+    if (!current || S.get('ichigo_report_' + current.id)) return;
+    I.text('rpwhat', '作品：' + current.title);
+    $('page').hidden = true; $('dock').hidden = true; $('rp').hidden = false; window.scrollTo(0, 0);
+  }
+  function closeReport() { $('rp').hidden = true; $('page').hidden = false; $('dock').hidden = false; window.scrollTo(0, 0); }
+  function rpErr(b, t) { $('rperr').hidden = false; I.text('rperrb', b); I.text('rperrt', t); }
+  $('report').addEventListener('click', function (ev) { ev.preventDefault(); openReport(); });
+  $('rpback').addEventListener('click', function (ev) { ev.preventDefault(); closeReport(); });
+  $('rpclose').addEventListener('click', closeReport);
+  $('rpsend').addEventListener('click', function () {
+    var b = this, r = document.querySelector('input[name="why"]:checked');
+    if (b.disabled) return;
+    if (!r) return rpErr('まだ送れません。', '理由をひとつ選んでください。');
+    $('rperr').hidden = true; b.disabled = true; b.textContent = '送っています…';
+    I.api('report', { id: current.id, reason: r.value }).then(function (o) {
+      if (!o || !o.ok) throw new Error((o && o.code) || 'NG');
+      S.set('ichigo_report_' + current.id, I.day());
+      $('rpform').hidden = true; $('rpdone').hidden = false; b.hidden = true;
+      reportSetup(current);
+    }).catch(function (e) {
+      I.diag('報告：' + (e && e.message));
+      b.disabled = false; b.textContent = '報告を送る';
+      rpErr('届きませんでした。', (e && e.message === 'NO_API') ? '届きませんでした。時間をおいて、もう一度お試しください。' : '時間をおいて、もう一度送ってください。');
+    });
+  });
+
+  I.loadWorks().then(function (res) {
+    var works = res.works, t = I.drawnToday();
+    function find(id) { for (var i = 0; i < works.length; i++) if (works[i].id === id) return works[i]; return null; }
+    if (t) {   /* 今日もう引いた：同じ1冊（引き直さない） */
+      var cur = find(t.id);
+      if (!cur) return message('今日の1冊は、いまは公開されていません。', '次の一冊は、明日。', { href: 'index.html', text: 'トップへ ›' });
+      return render(cur);
+    }
+    var p = I.param('draw');
+    if (p == null) { location.replace('index.html'); return; }
+    var genre = (p === 'all') ? '' : p;
+    if (genre && I.GENRES.indexOf(genre) < 0) genre = '';
+    if (!works.length) return message('まだ作品が並んでいません。', '作品が載るまで、少しお待ちください。', { href: 'index.html', text: 'トップへ ›' });
+    var w = I.draw(works, genre);
+    if (!w) {
+      if (genre) return message('「' + genre + '」の作品には、すべて出会いました。', 'ほかのジャンルを選ぶか、すべての作品から引いてください。', { href: 'genre.html', text: 'ジャンルを選び直す ›' });
+      return message('今ある作品には、すべて出会いました。', '新しい作品が並ぶまで、お待ちください。', { href: 'index.html', text: 'トップへ ›' });
+    }
+    I.commit(w); render(w);
+  }).catch(function (e) {
+    I.diag('読み込み失敗：' + (e && e.message));
+    message('作品を読み込めませんでした。', '通信の具合を確かめて、もう一度開いてください。今日の1冊はまだ決まっていません。', { href: 'index.html', text: 'トップへ ›' });
+  });
+})();
+</script>
+</body>
+</html>

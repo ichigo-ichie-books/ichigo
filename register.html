@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>作品を登録｜一期一会</title>
+<meta name="description" content="書く人へ。自分の作品を登録すると、誰かの「今日の1冊」になるかもしれません。名前やメールはいただきません。">
+<meta name="theme-color" content="#ECE4D4">
+<meta property="og:site_name" content="一期一会">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="作品を登録｜一期一会">
+<meta property="og:description" content="書く人へ。自分の作品を登録すると、誰かの「今日の1冊」になるかもしれません。名前やメールはいただきません。">
+<meta property="og:url" content="https://ichigo-ichie-books.github.io/ichigo/register.html">
+<meta property="og:image" content="https://ichigo-ichie-books.github.io/ichigo/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一期一会 — 今日だけの、一冊との出会い">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="common.css">
+<script src="config.js"></script>
+<script src="app.js"></script>
+<style>
+  .head{height:100px;background:var(--haiao);padding:18px 18px 0}
+  .head .ttl{font-size:24px;margin-top:6px}
+  .head .art{right:22px;top:8px;width:76px}
+  .sec{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin:24px 2px 0;display:flex;align-items:center;gap:8px}
+  .sec::after{content:"";flex:1;height:1px;background:rgba(199,156,134,.7)}
+  .owner{margin-top:2px}
+  .owner .textlink,.terms .textlink{padding-left:2px}
+  .terms{margin:2px 0 0}
+  .field .hint b{color:var(--ink);font-family:var(--mono);font-weight:700}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  /* 確認キー */
+  .head.k{height:96px;padding:20px 110px 0 18px}
+  .head.k .ttl{font-size:23px;margin-top:0}
+  .head.k .how{font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head.k .art{width:72px}
+  .keybox{margin-top:18px;padding:18px 16px 16px;text-align:center}
+  .keybox .k-lab{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+  .key{margin:10px 0 14px;padding:14px 6px;border:2px dashed var(--cocoa);border-radius:10px;
+       font-family:var(--mono);font-weight:700;font-size:23px;letter-spacing:.04em;color:var(--ink);
+       user-select:all;-webkit-user-select:all;word-break:keep-all;white-space:nowrap}
+  .keybox .btn.sub{height:48px;font-size:15px}
+  .warn{margin-top:14px;padding:14px 16px;background:var(--paper);border-radius:10px;border-left:5px solid var(--shu);font-size:14px;line-height:1.7}
+  .warn b{display:block;font-size:16px;color:var(--ink)}
+  .info{margin:14px 4px 0;padding:0;list-style:none;font-size:14px;line-height:1.7;color:var(--ink)}
+  .info li{position:relative;padding-left:16px;margin-top:6px}
+  .info li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+</style>
+</head>
+<body>
+<div class="page has-dock" id="v4">
+  <div class="bar"><a class="back" href="index.html">トップ</a><span class="brand">一期一会</span></div>
+
+  <div class="band head">
+    <img class="art" src="img/author.png" alt="">
+    <span class="tag">書く人へ</span>
+    <p class="ttl">作品を登録</p>
+  </div>
+  <p class="lead">誰かの「今日の1冊」になるかもしれません。<br><b>名前やメールはいただきません。</b>登録すると、すぐに載ります（確かめが必要な物をのぞく）。</p>
+  <p class="owner"><a class="textlink" href="count.html">登録済みの方：「出会えてよかった」の数を見る ›</a></p>
+
+  <form id="f" novalidate>
+    <div class="field"><label for="t">題名</label><input class="input" id="t" required maxlength="60" autocomplete="off"></div>
+    <div class="field"><label for="g">ジャンル（ひとつ）</label>
+      <select class="input" id="g" required>
+        <option value="">選んでください</option><option>恋愛</option><option>ファンタジー</option><option>SF</option>
+        <option>ミステリー</option><option>ホラー</option><option>ヒューマンドラマ</option><option>歴史・時代</option>
+        <option>コメディ</option><option>その他</option>
+      </select></div>
+    <div class="field"><label for="s">あらすじ<span class="opt">200字まで</span></label>
+      <textarea class="input" id="s" required></textarea>
+      <div class="count" id="cnt" aria-live="polite">0 / 200字</div></div>
+    <div class="field"><label for="u">作品のURL</label><input class="input" id="u" type="url" inputmode="url" required maxlength="500" placeholder="https://" autocomplete="off">
+      <p class="hint">投稿サイトの作品ページ。<b>https://</b> で始まる物だけ。登録のときに、開けるかどうかを確かめます。</p></div>
+    <div class="field"><label for="p">ペンネーム<span class="opt">任意</span></label><input class="input" id="p" maxlength="30" autocomplete="off">
+      <p class="hint">空欄なら、作者の行は出ません。</p></div>
+    <div class="field"><label for="x">SNS<span class="opt">任意</span></label><input class="input" id="x" type="url" inputmode="url" maxlength="200" placeholder="https://" autocomplete="off">
+      <p class="hint">例：自分のXのプロフィールのページ<br>URLは1つだけ。<b>https://</b> で始まる物だけ受け付けます。<br>書いた場合は、作品と一緒に公開されます。</p></div>
+    <div class="hp" aria-hidden="true"><label for="hp">この欄は空のままにしてください</label><input id="hp" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <p class="sec">確認</p>
+    <label class="check"><input type="checkbox" id="c1" required><span>利用規約に同意し、<br>自分に権利のある作品を登録します</span></label>
+    <p class="terms"><a class="textlink" href="terms.html" target="_blank" rel="noopener">利用規約を読む（別のタブで開きます）›</a></p>
+    <label class="check"><input type="checkbox" id="c2" required><span>大人向け（性的・暴力的な表現が中心）の作品ではありません</span></label>
+    <p class="hint" style="margin:10px 2px 0">登録のあとに「確認キー」が1回だけ出ます。「出会えてよかった」の数を見る・作品を取り下げるときに使います。</p>
+    <div class="msg" id="ferr" role="alert" hidden><b>まだ登録できません。</b><span id="ferrt"></span></div>
+
+    <div class="dock"><div class="in">
+      <button class="btn main" id="send" type="submit">登録する</button>
+    </div></div>
+  </form>
+</div>
+
+<div class="page has-dock" id="v5" hidden>
+  <div class="bar"><a class="back" href="index.html">トップ</a><span class="brand">一期一会</span></div>
+  <div class="band head k">
+    <img class="art" src="img/author.png" alt="">
+    <p class="ttl">登録を受け付けました</p>
+    <p class="how" id="kt"></p>
+  </div>
+  <div class="card keybox">
+    <p class="k-lab">あなたの確認キー</p>
+    <p class="key" id="key"></p>
+    <button class="btn sub" type="button" id="copy">キーをコピー</button>
+  </div>
+  <div class="warn" role="note"><b>スクショかメモで保存してください。</b>再発行はできません。なくすと数を見ることも、取り下げることもできなくなります（作品は残ります）。</div>
+  <ul class="info">
+    <li>作品は、すぐに載ります。確かめが必要な場合は、載るまで時間がかかったり、載らなかったりすることがあります。</li>
+    <li>このキーで「出会えてよかった」の数を見たり、作品を取り下げたりできます。使えるのは、あなただけです。</li>
+  </ul>
+  <div class="dock"><div class="in">
+    <a class="btn main" href="index.html">保存しました。トップへ</a>
+    <a class="btn sub" href="count.html">数を見る画面へ</a>
+  </div></div>
+</div>
+
+<script>
+(function () {
+  var I = window.Ichigo, $ = I.$, opened = Date.now(), sending = false;
+  function len(v) { return Array.from(v.replace(/\r?\n/g, '')).length; }
+  var HTTPS = /^https:\/\/([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}(\/[^\s]*)?$/;   /* 受け口の isHttps_ と同じ形（ポート・数字だけ・1語のホストは通さない） */
+
+  /* あらすじの字数（200字を超えたら赤茶） */
+  var s = $('s'), c = $('cnt');
+  function n() { var k = len(s.value); c.textContent = k + ' / 200字'; c.classList.toggle('over', k > 200); }
+  s.addEventListener('input', n); n();
+
+  function problems() {
+    var a = [], t = $('t').value.trim(), u = $('u').value.trim(), x = $('x').value.trim();
+    if (!t) a.push('題名を入れてください。'); else if (len(t) > 60) a.push('題名は60字までです。');
+    if (!$('g').value) a.push('ジャンルを選んでください。');
+    if (!s.value.trim()) a.push('あらすじを入れてください。'); else if (len(s.value.trim()) > 200) a.push('あらすじは200字までです。');
+    if (!HTTPS.test(u)) a.push('作品のURLは https:// で始まる物を入れてください。');
+    if (x && !HTTPS.test(x)) a.push('SNSは https:// で始まるURLを入れてください（空欄でもかまいません）。');
+    if (!$('c1').checked) a.push('利用規約への同意にチェックを入れてください。');
+    if (!$('c2').checked) a.push('大人向けではないことの確認にチェックを入れてください。');
+    return a;
+  }
+  function showErr(lines) { $('ferr').hidden = false; I.text('ferrt', lines.join('\n')); $('ferrt').style.whiteSpace = 'pre-line'; $('ferr').scrollIntoView({ block: 'center' }); }
+
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var a = problems(); if (a.length) return showErr(a);
+    $('ferr').hidden = true;
+    sending = true; var b = $('send'); b.disabled = true; b.textContent = '送っています…（数秒かかります）';
+    I.api('register', {
+      title: $('t').value.trim(), genre: $('g').value, synopsis: s.value.trim(), url: $('u').value.trim(),
+      penname: $('p').value.trim(), sns: $('x').value.trim(), agree: $('c1').checked, notAdult: $('c2').checked,
+      hp: $('hp').value, elapsed: Date.now() - opened
+    }).then(function (o) {
+      if (!o || !o.ok) { showErr([(o && o.message) || '受け付けられませんでした。時間をおいて、もう一度お試しください。']); return; }
+      I.text('kt', o.title || $('t').value.trim()); I.text('key', o.key);
+      $('v4').hidden = true; $('v5').hidden = false; window.scrollTo(0, 0);
+      $('f').reset(); n();   /* 入力は消す（キーは画面に出しているだけで、どこにも保存しない） */
+    }).catch(function (e) {
+      I.diag('登録：' + (e && e.message));
+      showErr([(e && e.message === 'NO_API') ? '届きませんでした。時間をおいて、もう一度お試しください。'
+              : '送れませんでした。通信の具合を確かめて、もう一度「登録する」を押してください。']);
+    }).then(function () { sending = false; b.disabled = false; b.textContent = '登録する'; });
+  });
+
+  /* キーをコピー（端末の中だけ） */
+  $('copy').addEventListener('click', function () {
+    var b = this, k = $('key').textContent;
+    function ok() { b.textContent = 'コピーしました'; }
+    if (navigator.clipboard) navigator.clipboard.writeText(k).then(ok, function () { b.textContent = '長押しでコピーしてください'; });
+    else b.textContent = '長押しでコピーしてください';
+  });
+})();
+</script>
+</body>
+</html>

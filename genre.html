@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ジャンルで引く｜一期一会</title>
+<meta name="description" content="選んだジャンルから、ランダムで1冊。1日1冊、引き直しなしの出会いです。">
+<meta name="theme-color" content="#ECE4D4">
+<meta property="og:site_name" content="一期一会">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ジャンルで引く｜一期一会">
+<meta property="og:description" content="選んだジャンルから、ランダムで1冊。1日1冊、引き直しなしの出会いです。">
+<meta property="og:url" content="https://ichigo-ichie-books.github.io/ichigo/genre.html">
+<meta property="og:image" content="https://ichigo-ichie-books.github.io/ichigo/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="一期一会 — 今日だけの、一冊との出会い">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="common.css">
+<script src="config.js"></script>
+<script src="app.js"></script>
+<style>
+  .head{height:118px;background:var(--kinari);padding:20px 120px 0 18px}
+  .head .ttl{font-size:26px}
+  .head .art{right:18px;top:10px;width:90px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .grid input{position:absolute;opacity:0;pointer-events:none}
+  .grid label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;
+              padding:6px 8px;border-radius:10px;background:var(--paper);border:1.5px solid var(--line);
+              font-size:15px;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+  .grid label:active{transform:translateY(1px)}
+  .grid input:checked + label{background:var(--cocoa);border-color:var(--cocoa);color:var(--paper);font-weight:700}
+  .grid input:checked + label::after{content:"✓";position:absolute;top:4px;right:7px;font-size:12px;font-weight:700}
+  .grid input:focus-visible + label{outline:3px solid var(--shu);outline-offset:2px}
+  .rule{margin-top:16px;font-size:13px;line-height:1.7;color:var(--sub);text-align:center}
+  .rule b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page has-dock">
+  <div class="bar"><a class="back" href="index.html">トップ</a><span class="brand">一期一会</span></div>
+
+  <div class="band head">
+    <img class="art" src="img/genre.png" alt="">
+    <p class="ttl">ジャンルで引く</p>
+    <p class="how">選んだジャンルから、<br>ランダムで1冊</p>
+  </div>
+
+  <div id="pick">
+    <p class="label">ジャンルをひとつ選ぶ</p>
+    <div class="grid" role="radiogroup" aria-label="ジャンル">
+      <input type="radio" name="g" id="g1" value="恋愛"><label for="g1">恋愛</label>
+      <input type="radio" name="g" id="g2" value="ファンタジー"><label for="g2">ファンタ<wbr>ジー</label>
+      <input type="radio" name="g" id="g3" value="SF"><label for="g3">SF</label>
+      <input type="radio" name="g" id="g4" value="ミステリー"><label for="g4">ミステリー</label>
+      <input type="radio" name="g" id="g5" value="ホラー"><label for="g5">ホラー</label>
+      <input type="radio" name="g" id="g6" value="ヒューマンドラマ"><label for="g6">ヒューマン<wbr>ドラマ</label>
+      <input type="radio" name="g" id="g7" value="歴史・時代"><label for="g7">歴史・時代</label>
+      <input type="radio" name="g" id="g8" value="コメディ"><label for="g8">コメディ</label>
+      <input type="radio" name="g" id="g9" value="その他"><label for="g9">その他</label>
+    </div>
+    <p class="rule"><b>1日1冊。引き直しはできません。</b><br>出会った作品は、もうあなたには出てきません。</p>
+  </div>
+  <div class="msg" id="done" hidden><b>今日の1冊は決まりました。</b>次の一冊は、明日。</div>
+</div>
+
+<div class="dock"><div class="in">
+  <p class="cap" id="cap">ジャンルを選ぶと引けます</p>
+  <a class="btn main" id="go" href="#">このジャンルで引く</a>
+</div></div>
+
+<script>
+(function () {
+  var I = window.Ichigo, $ = I.$, cap = $('cap'), go = $('go');
+  if (I.drawnToday()) {   /* 今日もう引いた */
+    $('pick').hidden = true; $('done').hidden = false;
+    cap.textContent = ''; go.textContent = '今日の1冊を見る'; go.setAttribute('href', 'work.html');
+    return;
+  }
+  function sync() {
+    var c = document.querySelector('.grid input:checked');
+    if (c) { cap.textContent = '選んだジャンル：' + c.value; go.removeAttribute('aria-disabled'); go.style.pointerEvents = ''; go.style.background = ''; }
+    else { cap.textContent = 'ジャンルを選ぶと引けます'; go.setAttribute('aria-disabled', 'true'); go.style.pointerEvents = 'none'; go.style.background = '#B4A99C'; }
+  }
+  document.querySelectorAll('.grid input').forEach(function (i) { i.addEventListener('change', sync); });
+  go.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var c = document.querySelector('.grid input:checked'); if (!c) return;
+    I.go('work.html?draw=' + encodeURIComponent(c.value));
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
